@@ -1,0 +1,324 @@
+<style>#dm-premium-header,
+#dm-premium-header * {
+box-sizing: border-box;
+}
+#dm-premium-header {
+--green: #20BF55;
+--red: #E53935;
+--white: #ffffff;
+position: fixed !important;
+top: 0;
+left: 0;
+width: 100%;
+z-index: 999999;
+padding: 14px var(--gutter);
+font-family: 'Manrope', sans-serif;
+background: transparent;
+transition: padding .3s ease;
+}
+/* HEADER CONTAINER */
+#dm-premium-header .dm-nav-container {
+width: 100%;
+max-width: var(--page);
+min-height: 72px;
+margin: auto;
+padding: 0 22px 0 25px;
+display: flex;
+align-items: center;
+justify-content: space-between;
+gap: 25px;
+background: rgba(18,20,19,.97);
+border: 1px solid rgba(255,255,255,.09);
+border-radius: 14px;
+box-shadow:
+0 10px 35px rgba(0,0,0,.25),
+inset 0 1px 0 rgba(255,255,255,.025);
+transition:
+min-height .3s ease,
+box-shadow .3s ease,
+border-color .3s ease;
+}
+#dm-premium-header .dm-brand-text{color:#fff;font-size:24px;font-weight:800;letter-spacing:-1px}
+#dm-premium-header .dm-brand-text b{color:var(--green)}
+/* SCROLLED HEADER */
+#dm-premium-header.is-scrolled {
+padding-top: 8px;
+padding-bottom: 8px;
+}
+#dm-premium-header.is-scrolled .dm-nav-container {
+min-height: 64px;
+border-color: rgba(32,191,85,.18);
+box-shadow: 0 12px 35px rgba(0,0,0,.35);
+}
+/* BRAND */
+#dm-premium-header .dm-brand {
+display: flex;
+align-items: center;
+flex-shrink: 0;
+text-decoration: none !important;
+}
+#dm-premium-header .dm-brand img {
+width: 82px;
+height: auto;
+display: block;
+object-fit: contain;
+}
+/* NAVIGATION */
+#dm-premium-header .dm-navigation {
+display: flex;
+align-items: center;
+justify-content: center;
+gap: clamp(15px, 1.65vw, 23px);
+margin-left: auto;
+}
+#dm-premium-header .dm-navigation > a {
+position: relative;
+display: inline-flex;
+align-items: center;
+padding: 12px 0;
+color: rgba(255,255,255,.82) !important;
+font-size: 12px;
+font-weight: 700;
+letter-spacing: .45px;
+text-decoration: none !important;
+white-space: nowrap;
+transition: color .25s ease;
+}
+#dm-premium-header .dm-navigation > a:hover,
+#dm-premium-header .dm-navigation > a.dm-current {
+color: #ffffff !important;
+}
+#dm-premium-header .dm-navigation > a:not(.dm-posts)::after {
+content: "";
+position: absolute;
+left: 0;
+bottom: 4px;
+width: 0;
+height: 2px;
+background: var(--green);
+border-radius: 5px;
+transition: width .25s ease;
+}
+#dm-premium-header .dm-navigation > a:not(.dm-posts):hover::after,
+#dm-premium-header .dm-navigation > a:not(.dm-posts).dm-current::after {
+width: 100%;
+}
+/* POSTS AND TRENDING */
+#dm-premium-header .dm-posts {
+position: relative;
+}
+#dm-premium-header .dm-trending {
+position: absolute;
+left: 50%;
+top: -5px;
+transform: translate(-50%, -50%);
+padding: 3px 7px;
+background: var(--red);
+color: #ffffff !important;
+font-size: 9px;
+font-weight: 800;
+letter-spacing: .5px;
+line-height: 1.2;
+border-radius: 3px;
+white-space: nowrap;
+pointer-events: none;
+}
+/* WHATSAPP BUTTON */
+#dm-premium-header .dm-whatsapp {
+min-height: 43px;
+padding: 0 20px;
+display: inline-flex;
+align-items: center;
+justify-content: center;
+flex-shrink: 0;
+background: var(--green);
+color: #07150b !important;
+border: 1px solid var(--green);
+border-radius: 7px;
+font-size: 12px;
+font-weight: 800;
+letter-spacing: .1px;
+text-decoration: none !important;
+white-space: nowrap;
+box-shadow: 0 5px 18px rgba(32,191,85,.12);
+transition:
+background .25s ease,
+color .25s ease,
+transform .25s ease,
+box-shadow .25s ease;
+}
+#dm-premium-header .dm-whatsapp:hover {
+background: transparent;
+color: var(--green) !important;
+box-shadow: 0 5px 20px rgba(32,191,85,.08);
+transform: translateY(-2px);
+}
+/* MOBILE TOGGLE */
+#dm-premium-header .dm-toggle {
+display: none;
+width: 43px;
+height: 43px;
+align-items: center;
+justify-content: center;
+flex-direction: column;
+gap: 6px;
+border: 1px solid rgba(255,255,255,.15);
+border-radius: 8px;
+background: rgba(255,255,255,.035);
+cursor: pointer;
+}
+#dm-premium-header .dm-toggle span {
+width: 18px;
+height: 2px;
+background: #ffffff;
+border-radius: 5px;
+transition: transform .25s ease;
+}
+#dm-premium-header .dm-toggle[aria-expanded="true"] span:first-child {
+transform: translateY(4px) rotate(45deg);
+}
+#dm-premium-header .dm-toggle[aria-expanded="true"] span:last-child {
+transform: translateY(-4px) rotate(-45deg);
+}
+#dm-premium-header .dm-mobile-cta {
+display: none !important;
+}
+/* TABLET */
+@media (max-width: 1100px) and (min-width: 901px) {
+#dm-premium-header {
+}
+#dm-premium-header .dm-nav-container {
+padding: 0 15px;
+gap: 14px;
+}
+#dm-premium-header .dm-brand img {
+width: 72px;
+}
+#dm-premium-header .dm-navigation {
+gap: 11px;
+}
+#dm-premium-header .dm-navigation > a {
+font-size: 11px;
+letter-spacing: .2px;
+}
+#dm-premium-header .dm-whatsapp {
+min-height: 40px;
+padding: 0 12px;
+font-size: 11px;
+}
+#dm-premium-header .dm-trending {
+font-size: 9px;
+}
+}
+/* MOBILE */
+@media (max-width: 900px) {
+#dm-premium-header {
+padding: 9px var(--gutter);
+}
+#dm-premium-header .dm-nav-container {
+min-height: 62px;
+padding: 0 15px;
+gap: 12px;
+border-radius: 12px;
+}
+#dm-premium-header .dm-brand img {
+width: 82px;
+}
+#dm-premium-header .dm-desktop-cta {
+display: none;
+}
+#dm-premium-header .dm-toggle {
+display: flex;
+flex-shrink: 0;
+}
+#dm-premium-header .dm-navigation {
+display: none;
+position: absolute;
+top: calc(100% + 8px);
+left: var(--gutter);
+right: var(--gutter);
+margin: 0;
+padding: 12px;
+flex-direction: column;
+align-items: stretch;
+gap: 0;
+background: rgba(17,17,17,.98);
+border: 1px solid rgba(255,255,255,.10);
+border-radius: 12px;
+box-shadow: 0 18px 45px rgba(0,0,0,.4);
+}
+#dm-premium-header .dm-navigation.dm-open {
+display: flex;
+animation: dmNavOpen .22s ease both;
+}
+#dm-premium-header .dm-navigation > a {
+display: flex;
+width: 100%;
+padding: 14px 12px;
+border-bottom: 1px solid rgba(255,255,255,.065);
+font-size: 13px;
+font-weight: 700;
+letter-spacing: .3px;
+}
+#dm-premium-header .dm-navigation > a::after {
+display: none;
+}
+#dm-premium-header .dm-posts {
+justify-content: space-between;
+}
+#dm-premium-header .dm-trending {
+position: static;
+transform: none;
+margin-left: 10px;
+font-size: 9px;
+}
+#dm-premium-header .dm-mobile-cta {
+display: flex !important;
+justify-content: center;
+margin-top: 10px;
+padding: 14px 12px;
+background: var(--green);
+border-radius: 7px;
+color: #07150b !important;
+font-size: 12px !important;
+font-weight: 800 !important;
+border-bottom: 0 !important;
+}
+}
+@keyframes dmNavOpen {
+from {
+opacity: 0;
+transform: translateY(-6px);
+}
+to {
+opacity: 1;
+transform: translateY(0);
+}
+}
+/* SMALL MOBILE */
+@media (max-width: 380px) {
+#dm-premium-header .dm-nav-container {
+padding: 0 11px;
+}
+#dm-premium-header .dm-brand img {
+width: 75px;
+}
+}
+/* ACCESSIBILITY */
+@media (prefers-reduced-motion: reduce) {
+#dm-premium-header *,
+#dm-premium-header *::before,
+#dm-premium-header *::after {
+animation: none !important;
+transition: none !important;
+}
+}</style><header id="dm-premium-header"><div class="dm-nav-container">
+<a class="dm-brand" href="/" aria-label="Ashif Nihal Home"><span class="dm-brand-text">ASHIF<b>.</b></span></a><nav class="dm-navigation" id="dmPrimaryNavigation"><a href="#home">HOME</a><a href="#about">ABOUT</a><a href="#work">WORK</a><a href="#services">SERVICES</a><a href="#results" class="dm-posts">RESULTS<span class="dm-trending">AED 1M+</span></a><a href="#faq">FAQ</a><a href="#contact">CONTACT</a>
+<a class="dm-mobile-cta" href="https://wa.me/919072080640?text=Hello%20Ashif" target="_blank" rel="noopener noreferrer">WhatsApp Now</a></nav>
+<a class="dm-whatsapp dm-desktop-cta" href="https://wa.me/919072080640?text=Hello%20Ashif" target="_blank" rel="noopener noreferrer">
+WhatsApp Now
+</a>
+<button class="dm-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="dmPrimaryNavigation"><span></span>
+<span></span></button></div></header><script>(function(){const header=document.getElementById('dm-premium-header');if(!header||header.dataset.initialized==='true')return;header.dataset.initialized='true';const toggle=header.querySelector('.dm-toggle');const nav=header.querySelector('.dm-navigation');if(!toggle||!nav)return;function handleScroll(){header.classList.toggle('is-scrolled',window.scrollY>20)}
+handleScroll();window.addEventListener('scroll',handleScroll,{passive:!0});function closeMenu(){nav.classList.remove('dm-open');toggle.setAttribute('aria-expanded','false');toggle.setAttribute('aria-label','Open navigation menu')}
+toggle.addEventListener('click',function(){const isOpen=toggle.getAttribute('aria-expanded')==='true';if(isOpen){closeMenu()}else{nav.classList.add('dm-open');toggle.setAttribute('aria-expanded','true');toggle.setAttribute('aria-label','Close navigation menu')}});nav.querySelectorAll('a').forEach(function(link){link.addEventListener('click',closeMenu)});document.addEventListener('click',function(event){if(!header.contains(event.target)){closeMenu()}});document.addEventListener('keydown',function(event){if(event.key==='Escape'){closeMenu()}})})()</script>

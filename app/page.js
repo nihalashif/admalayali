@@ -2,6 +2,7 @@ import fs from "fs";
 import path from "path";
 import RunScripts from "../components/RunScripts";
 import SiteMotion from "../components/SiteMotion";
+import AboutCard from "../components/AboutCard";
 
 // Each section is a plain HTML file in /sections — edit those to change content.
 // bg: "gradient" (default) | "black". Page width is set once, in app/globals.css (--page, --gutter).
@@ -58,6 +59,7 @@ export default function Home() {
       <div dangerouslySetInnerHTML={{ __html: floating.html }} />
       <RunScripts scripts={allScripts} />
       <SiteMotion />
+      <AboutCard />
     </>
   );
 }

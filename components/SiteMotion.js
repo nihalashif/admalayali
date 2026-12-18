@@ -8,7 +8,7 @@ const REVEAL = [
   ".dm-journey-head", ".dm-journey-item",
   ".dm-contact-cta",
   ".dm-knowledge-header", ".dm-knowledge-feature", ".dm-benefits-header",
-  ".dm-awards-grid", ".dm-knowledge-strategy > *", ".dm-tool-card", ".dm-benefit-card",
+  ".dm-awards-grid", ".dm-knowledge-strategy > *", ".dm-tool-card",
   ".dm-services-header", ".dm-service-card", ".dm-services-bottom",
   ".dm-faq-final__header", ".dm-faq-final__intro", ".dm-faq-final__item",
   ".dm-final-cta__content > *",
@@ -53,8 +53,8 @@ function setupReveal() {
 function setupMarquee(viewport, track, signal) {
   const anim = track.getAnimations()[0];
   const glide = (px) => {
-    const total = anim.effect.getTiming().duration;
-    const shift = (px / (track.scrollWidth / 2)) * total;
+    const { duration: total, direction } = anim.effect.getTiming();
+    const shift = (px / (track.scrollWidth / 2)) * total * (direction === "reverse" ? -1 : 1);
     return (from) => (((from + shift) % total) + total) % total;
   };
 
